@@ -5,7 +5,6 @@ export const profile = {
   name: 'Arfion Rizki Diotama',
   role: 'QA Automation Engineer',
   location: 'Tangerang Selatan, Banten, Indonesia',
-  email: 'diotama2arfi@gmail.com',
   linkedin: 'https://www.linkedin.com/in/arfionrizkidiotama/',
   languages: ['Indonesian (native)', 'English (professional working proficiency)'],
 };
@@ -293,7 +292,7 @@ export const certifications = [
 ];
 
 export const contact = {
-  text: 'Want to talk about test automation, flaky tests, or using AI in QA without trusting it blindly? Send me a message. I reply.',
+  text: 'Want to talk about test automation, flaky tests, or using AI in QA without trusting it blindly? Message me on LinkedIn.',
 };
 
 export const nav = [
