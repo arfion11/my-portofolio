@@ -1,50 +1,50 @@
-import { Routes, Route, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
-import Home from './pages/Home'
-import Portfolio from './pages/Portfolio'
-import ProjectDetail from './pages/ProjectDetail'
-import CategoryView from './pages/CategoryView'
-import About from './pages/About'
-import Contact from './pages/Contact'
-import Login from './pages/admin/Login'
-import Dashboard from './pages/admin/Dashboard'
-import Messages from './pages/admin/Messages'
-import Certificates from './pages/admin/Certificates'
-import Journey from './pages/admin/Journey'
+import { lazy, Suspense, useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import Home from './pages/Home';
 
-function App() {
-  const location = useLocation();
+// Admin pages pull in Firebase; load them only when an admin route is opened.
+const Login = lazy(() => import('./pages/admin/Login'));
+const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
+const Messages = lazy(() => import('./pages/admin/Messages'));
+const Certificates = lazy(() => import('./pages/admin/Certificates'));
+const Journey = lazy(() => import('./pages/admin/Journey'));
 
-  // Scroll to top instantly on route change - no animation
+// Old multi-page URLs now point at sections of the single page.
+function ToSection({ id }) {
+  return <Navigate to={`/#${id}`} replace />;
+}
+
+function ScrollToHash() {
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [location.pathname]);
+    if (hash) {
+      const el = document.getElementById(hash.slice(1));
+      if (el) el.scrollIntoView();
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [pathname, hash]);
+  return null;
+}
 
+export default function App() {
   return (
-    <div className="min-h-screen bg-gray-50 text-white flex flex-col">
-      <Navbar />
-
-      <main className="flex-grow relative">
-        <Routes location={location}>
+    <>
+      <ScrollToHash />
+      <Suspense fallback={<p className="p-8 text-graphite">Loading…</p>}>
+        <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/portfolio" element={<Portfolio />} />
-          <Route path="/portfolio/category/:category" element={<CategoryView />} />
-          <Route path="/portfolio/:id" element={<ProjectDetail />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/about" element={<ToSection id="about" />} />
+          <Route path="/contact" element={<ToSection id="contact" />} />
+          <Route path="/portfolio/*" element={<ToSection id="case-studies" />} />
           <Route path="/admin/login" element={<Login />} />
           <Route path="/admin/dashboard" element={<Dashboard />} />
           <Route path="/admin/messages" element={<Messages />} />
           <Route path="/admin/certificates" element={<Certificates />} />
           <Route path="/admin/journey" element={<Journey />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </main>
-
-      <Footer />
-    </div>
-  )
+      </Suspense>
+    </>
+  );
 }
-
-export default App
