@@ -460,55 +460,32 @@ textarea:focus::placeholder {
   }
 }
 
-/* ---------- Workflow pipeline: stages pass one after another ---------- */
-.stage-dot {
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 999px;
-  background: #4a5866;
-  transition: background-color 0.3s ease-out calc(var(--i) * 220ms + 300ms);
+/* ---------- Workflow: step detail swaps in, autoplay timer runs ---------- */
+.wf-swap {
+  animation: wfSwap 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-.stage-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 3px;
-  border-radius: 1rem 1rem 0 0;
-  background: #6fd49b;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 220ms);
+@keyframes wfSwap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-.pipeline.is-in .stage-dot {
-  background: #6fd49b;
-  box-shadow: 0 0 0 4px rgba(111, 212, 155, 0.18);
+.wf-timer {
+  animation-name: wfTimer;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
 }
-.pipeline.is-in .stage-bar {
-  transform: scaleX(1);
-}
-/* the pipeline list itself should not slide; its stages do */
-.pipeline.reveal {
-  transform: none;
-  opacity: 1;
-}
-.pipeline .stage {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.5s ease-out calc(var(--i) * 120ms),
-    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 120ms),
-    box-shadow 0.25s ease-out,
-    border-color 0.25s ease-out;
-}
-.pipeline.is-in .stage {
-  opacity: 1;
-  transform: none;
-}
-.pipeline.is-in .stage.dark-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.28);
-  transition-delay: 0s;
+@keyframes wfTimer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* ---------- Spotlight: a soft highlight follows the pointer on cards ---------- */
@@ -573,21 +550,11 @@ textarea:focus::placeholder {
   .ping {
     animation: none !important;
   }
-  .pipeline .stage,
-  .stage-bar,
-  .stage-dot,
   .draw {
     transition: none !important;
   }
-  .pipeline .stage {
-    opacity: 1;
-    transform: none;
-  }
-  .stage-bar {
-    transform: scaleX(1);
-  }
-  .stage-dot {
-    background: #6fd49b;
+  .wf-swap {
+    animation: none !important;
   }
   .draw {
     stroke-dashoffset: 0;

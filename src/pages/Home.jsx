@@ -1,7 +1,7 @@
 import SiteHeader from '../components/site/SiteHeader';
 import useReveal from '../components/site/useReveal';
 import useSpotlight from '../components/site/useSpotlight';
-import { Workflow } from '../components/site/Extras';
+import Workflow from '../components/site/Workflow';
 import {
   Hero,
   About,
@@ -23,9 +23,9 @@ export default function Home() {
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
+        <Workflow />
         <About />
         <Impact />
-        <Workflow />
         <Experience />
         <CaseStudies />
         <Projects />
