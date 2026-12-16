@@ -1,7 +1,6 @@
 import { Fragment } from 'react';
-import { Linkedin, Mail, MapPin, Github, Gamepad2 } from 'lucide-react';
+import { Linkedin, MapPin, Github, Gamepad2 } from 'lucide-react';
 import TestRunSim from './TestRunSim';
-import ContactForm from './ContactForm';
 import { PlatformRow, SplitDiagram, RampDiagram } from './Extras';
 import {
   profile,
@@ -90,10 +89,6 @@ export function Hero() {
           <div className="hero-in mt-8 flex flex-wrap gap-3 [animation-delay:240ms]">
             <a href="#case-studies" className="btn-primary">
               See case studies
-            </a>
-            <a href={`mailto:${profile.email}`} className="btn-ghost">
-              <Mail size={18} aria-hidden="true" />
-              Email me
             </a>
             <a
               href={profile.linkedin}
@@ -615,22 +610,23 @@ export function Contact() {
       aria-labelledby="contact-title"
       className="bg-ink py-20 text-sheet sm:py-28"
     >
-      <div className="page grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-        <div className="reveal">
+      <div className="page">
+        <div className="reveal max-w-2xl">
           <h2 id="contact-title" className="section-title">
             Contact
           </h2>
           <p className="mt-5 max-w-lg text-xl leading-relaxed text-[#D5DEE6]">{contact.text}</p>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn mt-8 bg-marker text-ink hover:bg-[#FFE873] focus-visible:outline-marker"
+          >
+            <Linkedin size={18} aria-hidden="true" />
+            Message me on LinkedIn
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
           <ul className="mt-10 space-y-4 text-lg">
-            <li>
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-3 underline decoration-white/30 underline-offset-4 hover:decoration-marker focus-visible:outline-marker"
-              >
-                <Mail size={20} aria-hidden="true" />
-                {profile.email}
-              </a>
-            </li>
             <li>
               <a
                 href={profile.linkedin}
@@ -648,9 +644,6 @@ export function Contact() {
               {profile.location}
             </li>
           </ul>
-        </div>
-        <div className="reveal">
-          <ContactForm />
         </div>
       </div>
     </section>
