@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Linkedin, MapPin, Github, Gamepad2 } from 'lucide-react';
+import { Linkedin, MapPin, Github, Gamepad2, Download } from 'lucide-react';
 import TestRunSim from './TestRunSim';
 import { PlatformRow, SplitDiagram, RampDiagram } from './Extras';
 import {
@@ -89,6 +89,10 @@ export function Hero() {
           <div className="hero-in mt-8 flex flex-wrap gap-3 [animation-delay:240ms]">
             <a href="#case-studies" className="btn-primary">
               See case studies
+            </a>
+            <a href={profile.cv} download className="btn-ghost">
+              <Download size={18} aria-hidden="true" />
+              Download CV
             </a>
             <a
               href={profile.linkedin}
@@ -625,6 +629,14 @@ export function Contact() {
             <Linkedin size={18} aria-hidden="true" />
             Message me on LinkedIn
             <span className="sr-only">(opens in a new tab)</span>
+          </a>
+          <a
+            href={profile.cv}
+            download
+            className="btn mt-3 ml-0 border border-white/30 text-sheet hover:bg-white/10 focus-visible:outline-marker sm:ml-3 sm:mt-8"
+          >
+            <Download size={18} aria-hidden="true" />
+            Download CV (PDF)
           </a>
           <ul className="mt-10 space-y-4 text-lg">
             <li>

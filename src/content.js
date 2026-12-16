@@ -6,6 +6,8 @@ export const profile = {
   role: 'QA Automation Engineer',
   location: 'Tangerang Selatan, Banten, Indonesia',
   linkedin: 'https://www.linkedin.com/in/arfionrizkidiotama/',
+  // Built from this file by `npm run cv`; no phone number.
+  cv: '/arfion-rizki-diotama-cv.pdf',
   languages: ['Indonesian (native)', 'English (professional working proficiency)'],
 };
 
