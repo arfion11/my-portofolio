@@ -4,3 +4,5 @@ dist
 PORTFOLIO_BRIEF.md
 .env
 .env.*
+# Personal files in the repo root (e.g. a CV with a phone number) stay local
+/*.pdf
