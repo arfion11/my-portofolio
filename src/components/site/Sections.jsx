@@ -25,11 +25,13 @@ import loveBoard640 from '../../assets/img/loveopoly-board-640.webp';
 import logoNoice from '../../assets/img/logo-noice.webp';
 import logoTranstrack from '../../assets/img/logo-transtrack.webp';
 import logoTelkom from '../../assets/img/logo-telkom.webp';
+import logoBinus from '../../assets/img/logo-binus.svg';
 
 const LOGOS = {
   noice: { src: logoNoice, w: 96, h: 96 },
   transtrack: { src: logoTranstrack, w: 308, h: 56 },
   telkom: { src: logoTelkom, w: 79, h: 96 },
+  binus: { src: logoBinus, w: 123, h: 73 },
 };
 
 function Section({ id, title, intro, children, tone = 'paper' }) {
@@ -562,19 +564,19 @@ export function Education() {
           <ul className="mt-5 space-y-4">
             {education.map((e) => (
               <li key={e.school} className="sheet flex items-start gap-4 bg-paper p-5">
-                {e.logo ? (
-                  <img
-                    src={LOGOS[e.logo].src}
-                    width={LOGOS[e.logo].w}
-                    height={LOGOS[e.logo].h}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="h-12 w-auto"
-                  />
-                ) : (
-                  <span aria-hidden="true" className="h-12 w-10" />
-                )}
+                <span className="flex h-12 w-20 shrink-0 items-center justify-center">
+                  {e.logo && (
+                    <img
+                      src={LOGOS[e.logo].src}
+                      width={LOGOS[e.logo].w}
+                      height={LOGOS[e.logo].h}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-12 w-auto max-w-full"
+                    />
+                  )}
+                </span>
                 <div>
                   <p className="font-semibold">{e.degree}</p>
                   <p className="text-graphite">{e.school}</p>
