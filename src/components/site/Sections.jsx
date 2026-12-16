@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Linkedin, Mail, MapPin, Github } from 'lucide-react';
+import { Linkedin, Mail, MapPin, Github, Gamepad2 } from 'lucide-react';
 import TestRunSim from './TestRunSim';
 import ContactForm from './ContactForm';
 import { PlatformRow, SplitDiagram, RampDiagram } from './Extras';
@@ -15,10 +15,13 @@ import {
   certifications,
   contact,
   demoRepo,
+  loveopoly,
 } from '../../content';
 import portrait560 from '../../assets/img/arfion-560.webp';
 import portrait320 from '../../assets/img/arfion-320.webp';
 import noiceOpen from '../../assets/img/noice-open-home.webp';
+import loveBoard from '../../assets/img/loveopoly-board.webp';
+import loveBoard640 from '../../assets/img/loveopoly-board-640.webp';
 import logoNoice from '../../assets/img/logo-noice.webp';
 import logoTranstrack from '../../assets/img/logo-transtrack.webp';
 import logoTelkom from '../../assets/img/logo-telkom.webp';
@@ -412,12 +415,95 @@ export function CaseStudies() {
             </div>
           </article>
         ))}
+      </div>
+    </Section>
+  );
+}
+
+export function Projects() {
+  return (
+    <Section
+      id="projects"
+      title="Other projects"
+      tone="sheet"
+      intro="Things I built on my own time. Both are public: play the game, or read the code."
+    >
+      <div className="grid gap-6">
+        <article
+          aria-labelledby="proj-love"
+          className="reveal spotlight sheet sheet-hover grid overflow-hidden bg-paper lg:grid-cols-[1.25fr_1fr]"
+        >
+          <a
+            href={loveopoly.playUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={-1}
+            aria-hidden="true"
+            className="group relative flex items-center overflow-hidden bg-[#FCE8F0] lg:p-6"
+          >
+            <img
+              src={loveBoard}
+              srcSet={`${loveBoard640} 640w, ${loveBoard} 1100w`}
+              sizes="(min-width: 1024px) 640px, 100vw"
+              width="1100"
+              height="688"
+              loading="lazy"
+              decoding="async"
+              alt=""
+              className="h-full w-full object-contain object-center lg:rounded-lg transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            />
+          </a>
+          <div className="flex flex-col p-6 sm:p-8">
+            <h3
+              id="proj-love"
+              className="flex items-center gap-3 text-2xl font-semibold tracking-tight sm:text-[1.75rem]"
+            >
+              <Gamepad2 size={26} aria-hidden="true" className="shrink-0" />
+              {loveopoly.title}
+            </h3>
+            <p className="mt-1 text-graphite">{loveopoly.tagline}</p>
+            <p className="mt-5">{loveopoly.body}</p>
+            <p className="mt-4 border-l-4 border-pass pl-4 text-graphite">{loveopoly.qa}</p>
+            <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tools">
+              {loveopoly.stack.map((t) => (
+                <li key={t} className="chip text-sm">
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto flex flex-wrap gap-3 pt-7">
+              <a
+                href={loveopoly.playUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                Play Loveopoly
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              <a
+                href={loveopoly.codeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost"
+              >
+                <Github size={18} aria-hidden="true" />
+                View code
+                <span className="sr-only">for Loveopoly (opens in a new tab)</span>
+              </a>
+            </div>
+            <p className="mt-4 text-[0.9375rem] text-graphite">
+              Screenshot: a new game against the AI on loveopoly.web.app, 16 December 2026.
+            </p>
+          </div>
+        </article>
+
         {demoRepo.url && (
           <a
             href={demoRepo.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="reveal spotlight group flex flex-col gap-4 rounded-2xl bg-console p-6 text-[#E6ECF2] transition-transform duration-300 hover:-translate-y-1 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+            className="reveal spotlight dark-card group flex flex-col gap-4 rounded-2xl bg-console p-6 text-[#E6ECF2] transition-transform duration-300 hover:-translate-y-1 sm:flex-row sm:items-center sm:justify-between sm:p-8"
           >
             <span>
               <span className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight">
@@ -446,7 +532,7 @@ export function CaseStudies() {
 
 export function Skills() {
   return (
-    <Section id="skills" title="Skills" tone="sheet">
+    <Section id="skills" title="Skills">
       <dl className="grid gap-x-12 gap-y-10 md:grid-cols-2">
         {skills.map((g) => (
           <div key={g.group} className="reveal border-t border-rule pt-5">
@@ -469,13 +555,13 @@ export function Skills() {
 
 export function Education() {
   return (
-    <Section id="education" title="Education and certifications">
+    <Section id="education" title="Education and certifications" tone="sheet">
       <div className="grid gap-12 lg:grid-cols-2">
         <div className="reveal">
           <h3 className="text-xl font-semibold">Education</h3>
           <ul className="mt-5 space-y-4">
             {education.map((e) => (
-              <li key={e.school} className="sheet flex items-start gap-4 p-5">
+              <li key={e.school} className="sheet flex items-start gap-4 bg-paper p-5">
                 {e.logo ? (
                   <img
                     src={LOGOS[e.logo].src}

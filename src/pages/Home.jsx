@@ -8,6 +8,7 @@ import {
   Impact,
   Experience,
   CaseStudies,
+  Projects,
   Skills,
   Education,
   Contact,
@@ -27,6 +28,7 @@ export default function Home() {
         <Workflow />
         <Experience />
         <CaseStudies />
+        <Projects />
         <Skills />
         <Education />
         <Contact />

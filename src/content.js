@@ -281,6 +281,7 @@ export const nav = [
   { id: 'workflow', label: 'How I work' },
   { id: 'experience', label: 'Experience' },
   { id: 'case-studies', label: 'Case studies' },
+  { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
@@ -293,4 +294,16 @@ export const demoRepo = {
   title: 'Public Playwright suite with CI',
   body: 'My own example against public demo sites, not employer code: page objects, test IDs, negative paths, an order-total check, web plus Android and iOS emulation, API tests, and GitHub Actions that report flaky tests instead of hiding them.',
   stack: ['Playwright', 'TypeScript', 'GitHub Actions'],
+};
+
+// Personal project, added at Arfion's request (Dec 2026). Facts from the game's
+// public README and live site.
+export const loveopoly = {
+  title: 'Loveopoly',
+  tagline: 'A trip-around-the-world board game for couples and friends',
+  body: 'Buy romantic cities, build them up to landmarks, and win with Color Trio, Lane King or Attraction Collector. Play on one device, against an AI with three levels, or online with a room code. It installs as an app and plays offline.',
+  qa: 'I tested it the way I test at work: AI-vs-AI simulations that check the game rules, Playwright flows in the browser, online play across tabs, random-click monkey tests on desktop and phones, axe-core accessibility checks, and Firebase security rules in the emulator, all running in GitHub Actions.',
+  stack: ['JavaScript', 'Vite', 'Firebase', 'Playwright', 'axe-core', 'PWA'],
+  playUrl: 'https://loveopoly.web.app',
+  codeUrl: 'https://github.com/arfion11/-Loveopoly',
 };
