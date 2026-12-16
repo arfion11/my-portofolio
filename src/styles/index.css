@@ -2,51 +2,147 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-marker text-ink;
+  }
+  :focus-visible {
+    outline: 3px solid #17222d;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
-html {
-  overflow-y: scroll;
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+  /* Section title: display face, left aligned, with a short "status" rule */
+  .section-title {
+    @apply font-display text-[2rem] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[2.75rem];
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 font-semibold transition-[transform,background-color,color] duration-200 ease-out;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-sheet hover:bg-[#24384a] active:translate-y-px;
+  }
+  .btn-ghost {
+    @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-sheet active:translate-y-px;
+  }
+  /* Highlighter stroke for annotations */
+  .marked {
+    background-image: linear-gradient(transparent 58%, #f6dc4c 58%, #f6dc4c 92%, transparent 92%);
+    padding: 0 0.1em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-md border border-rule bg-sheet px-2.5 py-1 text-[0.9375rem] leading-tight text-ink;
+  }
+  /* Raised sheet used for case studies & impact; hover lifts it a little */
+  .sheet {
+    @apply rounded-2xl border border-rule bg-sheet;
+    transition:
+      transform 0.25s ease-out,
+      box-shadow 0.25s ease-out,
+      border-color 0.25s ease-out;
+  }
+  .sheet-hover:hover {
+    transform: translateY(-3px);
+    border-color: #9fb0c0;
+    box-shadow: 0 14px 30px -18px rgba(23, 34, 45, 0.35);
+  }
 }
 
-body {
-  font-family:
-    'Inter',
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
-  overflow-x: hidden;
-  background-color: #f9fafb;
-  color: #1f2937;
+/* ---------- Motion ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+.hero-in {
+  animation: heroIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.row-in {
+  animation: rowIn 0.25s ease-out both;
+}
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.spinner {
+  animation: spin 0.8s linear infinite;
 }
 
-/* ============================================
-   SMOOTH SCROLLING
-   ============================================ */
-/* Removed scroll-behavior: smooth to prevent flickering on page transitions */
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+/* Before JS runs, or with JS disabled, keep content visible */
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal.is-in,
+  .hero-in,
+  .row-in {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .sheet-hover:hover {
+    transform: none;
+  }
 }
 
-::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
+/* ---------- Legacy utilities (used by the admin pages) ---------- */
 
 /* Hide scrollbar for carousel */
 .scrollbar-hide {
@@ -325,4 +421,182 @@ textarea:focus::placeholder {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Impact bars grow when their card is revealed */
+.reveal .bar-fill {
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+}
+.reveal.is-in .bar-fill {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal .bar-fill {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Focus ring stays visible on dark surfaces */
+.bg-ink :focus-visible,
+.bg-console :focus-visible {
+  outline-color: #f6dc4c;
+}
+
+/* ---------- Hero headline: words rise in sequence ---------- */
+.word-in {
+  display: inline-block;
+  animation: wordIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes wordIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Workflow pipeline: stages pass one after another ---------- */
+.stage-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: #4a5866;
+  transition: background-color 0.3s ease-out calc(var(--i) * 220ms + 300ms);
+}
+.stage-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  border-radius: 1rem 1rem 0 0;
+  background: #6fd49b;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 220ms);
+}
+.pipeline.is-in .stage-dot {
+  background: #6fd49b;
+  box-shadow: 0 0 0 4px rgba(111, 212, 155, 0.18);
+}
+.pipeline.is-in .stage-bar {
+  transform: scaleX(1);
+}
+/* the pipeline list itself should not slide; its stages do */
+.pipeline.reveal {
+  transform: none;
+  opacity: 1;
+}
+.pipeline .stage {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.5s ease-out calc(var(--i) * 120ms),
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 120ms),
+    box-shadow 0.25s ease-out,
+    border-color 0.25s ease-out;
+}
+.pipeline.is-in .stage {
+  opacity: 1;
+  transform: none;
+}
+.pipeline.is-in .stage.dark-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.28);
+  transition-delay: 0s;
+}
+
+/* ---------- Spotlight: a soft highlight follows the pointer on cards ---------- */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, -200px),
+    var(--spot, rgba(246, 220, 76, 0.16)),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* ---------- Diagrams ---------- */
+.draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
+}
+.reveal.is-in .draw {
+  stroke-dashoffset: 0;
+}
+.ping {
+  transform-origin: 280px 14px;
+  animation: ping 1.8s ease-out infinite;
+}
+@keyframes ping {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Header: scroll progress and current section ---------- */
+.scroll-progress {
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+}
+.nav-link[aria-current='true'] {
+  color: #17222d;
+  background: #f7f9fb;
+  box-shadow: inset 0 0 0 1px #c9d2db;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-in,
+  .ping {
+    animation: none !important;
+  }
+  .pipeline .stage,
+  .stage-bar,
+  .stage-dot,
+  .draw {
+    transition: none !important;
+  }
+  .pipeline .stage {
+    opacity: 1;
+    transform: none;
+  }
+  .stage-bar {
+    transform: scaleX(1);
+  }
+  .stage-dot {
+    background: #6fd49b;
+  }
+  .draw {
+    stroke-dashoffset: 0;
+  }
+  .scroll-progress {
+    display: none;
+  }
+}
+
+.dark-card {
+  --spot: rgba(111, 212, 155, 0.12);
 }

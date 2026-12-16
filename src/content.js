@@ -1,0 +1,296 @@
+// Single source for all public copy. Every fact here comes from PORTFOLIO_BRIEF.md.
+// Do not add numbers, clients, testimonials or projects that are not in the brief.
+
+export const profile = {
+  name: 'Arfion Rizki Diotama',
+  role: 'QA Automation Engineer',
+  location: 'Tangerang Selatan, Banten, Indonesia',
+  email: 'diotama2arfi@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/arfionrizkidiotama/',
+  languages: ['Indonesian (native)', 'English (professional working proficiency)'],
+};
+
+export const hero = {
+  headline: "I break the app so listeners don't have to.",
+  sub: 'QA Automation Engineer working with Playwright, Mobilewright, Appium and Claude Code.',
+};
+
+export const about = [
+  "My best work is the bug you never heard about. I'm a QA Engineer at NOICE, an Indonesian streaming app for podcasts, audiobooks, film and radio with more than 5 million downloads. I test it on Android, iOS, web, TV, cars and Huawei watches, by hand and with code.",
+  "Developers get bug reports they can reproduce. Product managers know what's safe to ship. Listeners just press play.",
+];
+
+export const platforms = ['Android', 'iOS', 'Web', 'Android TV', 'Android Auto', 'Huawei watches'];
+
+export const impact = {
+  regression: { before: 12, after: 8, percent: 33 },
+  others: [
+    { value: '6', label: 'platforms tested', detail: platforms.join(', ') },
+    {
+      value: '400+',
+      label: 'test cases designed at TransTRACK',
+      detail: 'Functional, regression and exploratory, for web and mobile apps',
+    },
+    {
+      value: '30+',
+      label: 'sprint review and UAT sessions led',
+      detail: 'Reporting results to developers, product and stakeholders',
+    },
+  ],
+};
+
+export const experience = [
+  {
+    role: 'Quality Assurance Engineer',
+    company: 'NOICE',
+    period: 'Aug 2025 – Present',
+    start: '2025-08',
+    place: 'South Jakarta, hybrid',
+    domain: 'Audio and video streaming',
+    logo: 'noice',
+    // Same bullets as the brief, grouped so a recruiter can skim by theme.
+    groups: [
+      {
+        theme: 'Automation and CI',
+        points: [
+          'Built Playwright automation for NOICE Open and NOICE Studio and helped build the Android suite (Appium, WebdriverIO, Cucumber), cutting manual regression from 12 to 8 hours per release (33%).',
+          'Integrated the suites into Jenkins CI/CD, so regression runs are repeatable instead of fully manual.',
+          'Working with a teammate on a Mobilewright suite that covers Android and iOS from one codebase, from test cases and test IDs to test code and run reviews.',
+        ],
+      },
+      {
+        theme: 'AI-assisted QA',
+        points: [
+          'Set up an AI-assisted QA workflow (Claude Code, custom skills, MCP for Jira, Figma and Google Sheets) that turns tickets and designs into human-reviewed test cases, test IDs, test plans and bug reports.',
+        ],
+      },
+      {
+        theme: 'Performance, data and coverage',
+        points: [
+          'Ran staged load and stress tests on backend APIs with Locust, finding CPU overload at peak load.',
+          'Validated Android and iOS analytics (Firebase, Airbridge, Bitmovin, MoEngage), catching critical defects.',
+          'Audited manual test cases against automation and pinpointed the modules with the largest coverage gaps.',
+        ],
+      },
+      {
+        theme: 'Releases and team',
+        points: [
+          'Tested releases on six platforms: Android, iOS, web, Android TV, Android Auto and Huawei watches.',
+          'Co-mentored a QA intern and started team bug bashes.',
+        ],
+      },
+    ],
+  },
+  {
+    role: 'Quality Assurance Engineer Intern',
+    company: 'TransTRACK',
+    period: 'Aug 2024 – Jun 2025',
+    start: '2024-08',
+    place: 'Bandung, hybrid',
+    domain: 'Fleet management and vehicle tracking',
+    logo: 'transtrack',
+    points: [
+      'Designed and executed 400+ test cases (functional, regression, exploratory) for web and mobile apps.',
+      'Automated web tests with Cypress in CI/CD and validated 30+ API endpoints with Postman and Newman.',
+      'Led 30+ sprint review and UAT sessions, reporting results to developers, product and stakeholders.',
+    ],
+  },
+  {
+    role: 'Mobile Developer',
+    company: 'Google Developer Groups on Campus, Telkom University',
+    period: 'Dec 2023 – Sep 2024',
+    start: '2023-12',
+    place: null,
+    domain: null,
+    logo: null,
+    points: ['Collaborated on mobile app projects in Kotlin, Android Studio and Jetpack Compose.'],
+  },
+];
+
+// How a release moves through my hands. Each step names what it produces.
+// Every step is taken from the NOICE bullets in the brief.
+export const workflow = [
+  {
+    title: 'Read the ticket and the design',
+    body: 'Work starts from the Jira ticket and the Figma design, pulled in through MCP.',
+    output: 'What needs testing',
+    tools: ['Jira', 'Figma', 'MCP'],
+  },
+  {
+    title: 'Draft with AI, review by hand',
+    body: 'Claude Code with custom skills drafts test cases, test IDs and test plans. A person reviews every draft before it is used.',
+    output: 'Reviewed test cases, test IDs and test plan',
+    tools: ['Claude Code', 'Custom skills'],
+  },
+  {
+    title: 'Automate',
+    body: 'Playwright for NOICE Open and NOICE Studio, Appium with WebdriverIO and Cucumber for Android, and Mobilewright for Android and iOS from one codebase, built with a teammate.',
+    output: 'Automated suites for web and mobile',
+    tools: ['Playwright', 'Appium', 'Mobilewright'],
+  },
+  {
+    title: 'Run in CI',
+    body: 'The suites run in Jenkins, so regression is repeatable instead of fully manual.',
+    output: 'Repeatable regression runs',
+    tools: ['Jenkins'],
+  },
+  {
+    title: 'Test what automation cannot see',
+    body: 'Releases are checked on six platforms, Android and iOS analytics events are validated, and backend APIs get staged load and stress tests.',
+    output: 'Platform, analytics and load findings',
+    tools: ['Locust', 'Firebase', 'Airbridge'],
+  },
+  {
+    title: 'Report, review and close gaps',
+    body: 'Bug reports developers can reproduce, run reviews, and audits of manual test cases against automation to find the biggest coverage gaps.',
+    output: 'Reproducible bug reports and known coverage gaps',
+    tools: ['Jira', 'Google Sheets'],
+  },
+];
+
+export const caseStudies = [
+  {
+    id: 'regression',
+    title: 'Cutting manual regression by a third',
+    stack: ['Playwright', 'Appium', 'WebdriverIO', 'Cucumber', 'Jenkins'],
+    problem: 'Every release needed 12 hours of manual regression before it could ship.',
+    did: [
+      'Built Playwright automation for NOICE Open and NOICE Studio.',
+      'Helped build the Android suite with Appium, WebdriverIO and Cucumber.',
+      'Integrated the suites into Jenkins CI/CD so regression runs are repeatable instead of fully manual.',
+    ],
+    result: 'Manual regression went from 12 to 8 hours per release, 33% less.',
+    image: 'noice-open',
+  },
+  {
+    id: 'mobilewright',
+    title: 'One suite for Android and iOS',
+    stack: ['Mobilewright', 'Shared test IDs'],
+    problem:
+      'Android and iOS are tested against the same features, but separate suites mean writing and maintaining the same tests twice.',
+    did: [
+      'Working with a teammate on a Mobilewright suite that covers Android and iOS from one codebase.',
+      'The same test IDs are used on both platforms, so one test can find the same element on either app.',
+      'The work covers the whole chain: test cases, test IDs, test code and run reviews.',
+    ],
+    result: 'One codebase for two platforms. Built together with a teammate; work in progress.',
+    visual: 'split',
+  },
+  {
+    id: 'ai-qa',
+    title: 'AI-assisted QA with human review',
+    stack: ['Claude Code', 'Custom skills', 'MCP: Jira, Figma, Google Sheets'],
+    problem:
+      'Turning every ticket and design into test cases, test IDs, test plans and bug reports takes time, and AI output cannot be trusted blindly.',
+    flow: [
+      'Jira ticket and Figma design',
+      'Claude Code with custom skills and MCP',
+      'Draft test cases, test IDs, test plan and bug reports',
+      'Human review before anything is used',
+    ],
+    did: [
+      'Set up Claude Code with custom skills and MCP connections to Jira, Figma and Google Sheets.',
+      'The workflow reads tickets and designs, then drafts test cases, test IDs, test plans and bug reports.',
+      'Every draft is reviewed by a person before it is used.',
+    ],
+    result: 'Drafting moves to the tool; judgment stays with the tester.',
+  },
+  {
+    id: 'load',
+    title: 'Load testing before real traffic does it',
+    stack: ['Locust', 'Grafana'],
+    problem:
+      'A backend that works for one tester can still fall over when many listeners arrive at once.',
+    did: [
+      'Ran staged load and stress tests on backend APIs with Locust.',
+      'Watched the system under load in Grafana.',
+    ],
+    result: 'Found CPU overload at peak load.',
+    visual: 'ramp',
+  },
+];
+
+export const skills = [
+  {
+    group: 'Automation',
+    items: [
+      'Playwright',
+      'Mobilewright',
+      'Appium',
+      'WebdriverIO',
+      'Cypress',
+      'Selenium',
+      'Cucumber/Gherkin (BDD)',
+    ],
+  },
+  {
+    group: 'API and performance',
+    items: ['REST API testing', 'Postman', 'Newman', 'Swagger', 'Locust', 'Grafana'],
+  },
+  {
+    group: 'Programming',
+    items: [
+      'TypeScript',
+      'JavaScript',
+      'Node.js',
+      'Python',
+      'Java',
+      'Kotlin',
+      'SQL (MySQL, PostgreSQL)',
+      'MongoDB',
+    ],
+  },
+  {
+    group: 'CI/CD and tools',
+    items: ['Jenkins', 'Git', 'GitHub', 'Bitbucket', 'Jira', 'Confluence', 'Figma', 'Firebase'],
+  },
+  { group: 'AI in QA', items: ['Claude Code', 'Custom skills', 'Model Context Protocol (MCP)'] },
+];
+
+export const education = [
+  {
+    degree: "Bachelor's Degree, Information Systems",
+    school: 'BINUS University',
+    period: '2026 – Present',
+    note: 'In progress',
+    logo: null,
+  },
+  {
+    degree: "Associate's Degree, Application Software Engineering",
+    school: 'Telkom University',
+    period: '2022 – 2025',
+    note: 'GPA 3.86',
+    logo: 'telkom',
+  },
+];
+
+export const certifications = [
+  { name: 'MongoDB Java Developer Path', issuer: 'MongoDB', year: '2024' },
+  { name: 'MongoDB Python and Node.js Developer Paths', issuer: 'MongoDB', year: '2023' },
+  { name: 'HCIA-Datacom', issuer: 'Huawei', year: '2023' },
+  { name: 'Google IT Support Professional Certificate', issuer: 'Coursera', year: '2022' },
+];
+
+export const contact = {
+  text: 'Want to talk about test automation, flaky tests, or using AI in QA without trusting it blindly? Send me a message. I reply.',
+};
+
+export const nav = [
+  { id: 'about', label: 'About' },
+  { id: 'impact', label: 'Impact' },
+  { id: 'workflow', label: 'How I work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'case-studies', label: 'Case studies' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
+];
+
+// Public example repo. Stays hidden until `url` is set to a live, public GitHub repo
+// whose CI is green. Source: ~/Downloads/playwright-qa-demo
+export const demoRepo = {
+  url: 'https://github.com/arfion11/playwright-qa-demo',
+  title: 'Public Playwright suite with CI',
+  body: 'My own example against public demo sites, not employer code: page objects, test IDs, negative paths, an order-total check, web plus Android and iOS emulation, API tests, and GitHub Actions that report flaky tests instead of hiding them.',
+  stack: ['Playwright', 'TypeScript', 'GitHub Actions'],
+};

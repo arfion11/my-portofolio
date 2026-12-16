@@ -33,7 +33,6 @@ export default function ProjectForm({ isOpen, onClose, onSubmit, initialData, is
   useEffect(() => {
     if (isOpen) {
       if (initialData) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         setFormData({
           title: initialData.title || '',
           company: initialData.company || '',
