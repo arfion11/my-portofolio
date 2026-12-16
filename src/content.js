@@ -107,44 +107,65 @@ export const experience = [
   },
 ];
 
-// How a release moves through my hands. Each step names what it produces.
-// Every step is taken from the NOICE bullets in the brief.
+// Current workflow, from the brief's "Current Workflow" section (Dec 2026).
+// `human: true` marks the steps where the brief says I review, check or verify.
+export const workflowMessage = {
+  headline: 'AI drafts. I decide.',
+  body: 'Claude Code and my custom QA skills do the reading and the first drafts. Test cases, test failures and bug reports all pass through me.',
+};
+
 export const workflow = [
   {
-    title: 'Read the ticket and the design',
-    body: 'Work starts from the Jira ticket and the Figma design, pulled in through MCP.',
-    output: 'What needs testing',
-    tools: ['Jira', 'Figma', 'MCP'],
+    short: 'Understand',
+    title: 'Understand the change',
+    body: 'Claude Code reads Jira tickets and Figma/Pencil designs through MCP.',
+    tools: ['Claude Code', 'MCP', 'Jira', 'Figma', 'Pencil'],
+    human: false,
   },
   {
-    title: 'Draft with AI, review by hand',
-    body: 'Claude Code with custom skills drafts test cases, test IDs and test plans. A person reviews every draft before it is used.',
-    output: 'Reviewed test cases, test IDs and test plan',
-    tools: ['Claude Code', 'Custom skills'],
+    short: 'Design tests',
+    title: 'Design the tests',
+    body: 'Custom QA skills draft test cases, I review them, then they go to Google Sheets with priority and change log.',
+    tools: ['Custom QA skills', 'Google Sheets'],
+    human: true,
+    checkpoint: 'I review every drafted test case.',
   },
   {
+    short: 'Test IDs',
+    title: 'Agree on test IDs',
+    body: 'One shared naming convention for web, Android and iOS, requested from developers before automation starts.',
+    tools: ['Web', 'Android', 'iOS'],
+    human: false,
+  },
+  {
+    short: 'Automate',
     title: 'Automate',
-    body: 'Playwright for NOICE Open and NOICE Studio, Appium with WebdriverIO and Cucumber for Android, and Mobilewright for Android and iOS from one codebase, built with a teammate.',
-    output: 'Automated suites for web and mobile',
-    tools: ['Playwright', 'Appium', 'Mobilewright'],
+    body: 'Playwright for web, Mobilewright for Android and iOS (with a teammate), Gherkin scenarios.',
+    tools: ['Playwright', 'Mobilewright', 'Gherkin'],
+    human: false,
   },
   {
-    title: 'Run in CI',
-    body: 'The suites run in Jenkins, so regression is repeatable instead of fully manual.',
-    output: 'Repeatable regression runs',
+    short: 'Run',
+    title: 'Run and triage',
+    body: 'Jenkins CI/CD, then I check failures to separate flaky tests from real bugs.',
     tools: ['Jenkins'],
+    human: true,
+    checkpoint: 'I check failures: flaky test or real bug.',
   },
   {
-    title: 'Test what automation cannot see',
-    body: 'Releases are checked on six platforms, Android and iOS analytics events are validated, and backend APIs get staged load and stress tests.',
-    output: 'Platform, analytics and load findings',
-    tools: ['Locust', 'Firebase', 'Airbridge'],
+    short: 'Go deeper',
+    title: 'Go deeper',
+    body: 'Staged load tests with Locust and Grafana; analytics checks across device logs, Firebase DebugView and Airbridge real-time logs.',
+    tools: ['Locust', 'Grafana', 'Firebase DebugView', 'Airbridge'],
+    human: false,
   },
   {
-    title: 'Report, review and close gaps',
-    body: 'Bug reports developers can reproduce, run reviews, and audits of manual test cases against automation to find the biggest coverage gaps.',
-    output: 'Reproducible bug reports and known coverage gaps',
-    tools: ['Jira', 'Google Sheets'],
+    short: 'Report',
+    title: 'Report',
+    body: 'AI drafts Jira-ready bug reports, I verify every one.',
+    tools: ['Claude Code', 'Jira'],
+    human: true,
+    checkpoint: 'I verify every bug report.',
   },
 ];
 
@@ -276,9 +297,9 @@ export const contact = {
 };
 
 export const nav = [
+  { id: 'workflow', label: 'Workflow' },
   { id: 'about', label: 'About' },
   { id: 'impact', label: 'Impact' },
-  { id: 'workflow', label: 'How I work' },
   { id: 'experience', label: 'Experience' },
   { id: 'case-studies', label: 'Case studies' },
   { id: 'projects', label: 'Projects' },
