@@ -274,7 +274,7 @@ export const education = [
     school: 'BINUS University',
     period: '2026 – Present',
     note: 'In progress',
-    logo: null,
+    logo: 'binus',
   },
   {
     degree: "Associate's Degree, Application Software Engineering",
