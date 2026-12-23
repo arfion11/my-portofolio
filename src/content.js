@@ -239,90 +239,55 @@ export const caseStudies = [
   },
 ];
 
-// Filters for the Skills board. Each tool's `at` lists where it was used; every
-// entry is backed by a role, project or certificate on this page. Tools with no
-// such source go in skillsOther instead of guessing a place.
-export const skillFilters = [
-  { id: 'noice', label: 'NOICE', match: ['noice'], phrase: 'at NOICE' },
-  { id: 'transtrack', label: 'TransTRACK', match: ['transtrack'], phrase: 'at TransTRACK' },
-  { id: 'gdg', label: 'GDG on Campus', match: ['gdg'], phrase: 'at GDG on Campus' },
+// Main tools get a card with one line taken from the experience bullets.
+export const skillsFeatured = [
   {
-    id: 'own',
-    label: 'Own projects',
-    match: ['demo', 'loveopoly'],
-    phrase: 'in my own projects',
-    detail: 'the Playwright demo repo and Loveopoly',
+    name: 'Playwright',
+    line: 'Web automation for NOICE Open and NOICE Studio, running in Jenkins CI/CD.',
   },
+  { name: 'Mobilewright', line: 'One suite for Android and iOS, built with a teammate.' },
+  { name: 'Appium', line: 'Helped build the Android suite with WebdriverIO and Cucumber.' },
   {
-    id: 'cert',
-    label: 'Certificates',
-    match: ['cert'],
-    phrase: 'for my certificates',
-    detail: 'MongoDB developer paths',
+    name: 'Claude Code',
+    line: 'Custom skills and MCP turn tickets and designs into test cases I review.',
   },
-  { id: 'all', label: 'All tools', match: null },
 ];
 
 export const skills = [
   {
     group: 'Automation',
     items: [
-      { name: 'Playwright', at: ['noice', 'demo', 'loveopoly'] },
-      { name: 'Mobilewright', at: ['noice'], note: 'with a teammate' },
-      { name: 'Appium', at: ['noice'] },
-      { name: 'WebdriverIO', at: ['noice'] },
-      { name: 'Cucumber/Gherkin (BDD)', at: ['noice'] },
-      { name: 'Cypress', at: ['transtrack'] },
+      'Playwright',
+      'Mobilewright',
+      'Appium',
+      'WebdriverIO',
+      'Cypress',
+      'Selenium',
+      'Cucumber/Gherkin (BDD)',
     ],
   },
   {
     group: 'API and performance',
-    items: [
-      { name: 'REST API testing', at: ['transtrack'] },
-      { name: 'Postman', at: ['transtrack'] },
-      { name: 'Newman', at: ['transtrack'] },
-      { name: 'Locust', at: ['noice'] },
-      { name: 'Grafana', at: ['noice'] },
-    ],
+    items: ['REST API testing', 'Postman', 'Newman', 'Swagger', 'Locust', 'Grafana'],
   },
   {
     group: 'Programming',
     items: [
-      { name: 'TypeScript', at: ['demo'] },
-      { name: 'JavaScript', at: ['loveopoly'] },
-      { name: 'Kotlin', at: ['gdg'] },
-      { name: 'Java', at: ['cert'] },
-      { name: 'Python', at: ['cert'] },
-      { name: 'Node.js', at: ['cert'] },
-      { name: 'MongoDB', at: ['cert'] },
+      'TypeScript',
+      'JavaScript',
+      'Node.js',
+      'Python',
+      'Java',
+      'Kotlin',
+      'SQL (MySQL, PostgreSQL)',
+      'MongoDB',
     ],
   },
   {
     group: 'CI/CD and tools',
-    items: [
-      { name: 'Jenkins', at: ['noice'] },
-      { name: 'Git and GitHub Actions', at: ['demo'] },
-      { name: 'Jira', at: ['noice'] },
-      { name: 'Figma', at: ['noice'] },
-      { name: 'Firebase', at: ['noice', 'loveopoly'] },
-    ],
+    items: ['Jenkins', 'Git', 'GitHub', 'Bitbucket', 'Jira', 'Confluence', 'Figma', 'Firebase'],
   },
-  {
-    group: 'AI in QA',
-    items: [
-      { name: 'Claude Code', at: ['noice'] },
-      { name: 'Custom skills', at: ['noice'] },
-      { name: 'Model Context Protocol (MCP)', at: ['noice'] },
-    ],
-  },
-];
-
-export const skillsOther = [
-  'Selenium',
-  'Swagger',
-  'SQL (MySQL, PostgreSQL)',
-  'Bitbucket',
-  'Confluence',
+  { group: 'AI in QA', items: ['Claude Code', 'Custom skills', 'Model Context Protocol (MCP)'] },
 ];
 
 export const education = [
