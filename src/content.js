@@ -46,13 +46,22 @@ export const experience = [
     company: 'NOICE',
     period: 'Aug 2025 – Present',
     start: '2025-08',
+    end: null,
     place: 'South Jakarta, hybrid',
     domain: 'Audio and video streaming',
     logo: 'noice',
+    // Numbers below are the ones already in the bullets; nothing new.
+    highlights: [
+      { value: '−33%', label: 'manual regression time, 12 → 8 hours per release' },
+      { value: '6', label: 'platforms tested per release' },
+      { value: 'Web + Android', label: 'automation suites running in Jenkins CI/CD' },
+    ],
     // Same bullets as the brief, grouped so a recruiter can skim by theme.
     groups: [
       {
         theme: 'Automation and CI',
+        icon: 'automation',
+        tools: ['Playwright', 'Appium', 'WebdriverIO', 'Cucumber', 'Jenkins', 'Mobilewright'],
         points: [
           'Built Playwright automation for NOICE Open and NOICE Studio and helped build the Android suite (Appium, WebdriverIO, Cucumber), cutting manual regression from 12 to 8 hours per release (33%).',
           'Integrated the suites into Jenkins CI/CD, so regression runs are repeatable instead of fully manual.',
@@ -61,12 +70,16 @@ export const experience = [
       },
       {
         theme: 'AI-assisted QA',
+        icon: 'ai',
+        tools: ['Claude Code', 'MCP', 'Jira', 'Figma', 'Google Sheets'],
         points: [
           'Set up an AI-assisted QA workflow (Claude Code, custom skills, MCP for Jira, Figma and Google Sheets) that turns tickets and designs into human-reviewed test cases, test IDs, test plans and bug reports.',
         ],
       },
       {
         theme: 'Performance, data and coverage',
+        icon: 'performance',
+        tools: ['Locust', 'Firebase', 'Airbridge', 'Bitmovin', 'MoEngage'],
         points: [
           'Ran staged load and stress tests on backend APIs with Locust, finding CPU overload at peak load.',
           'Validated Android and iOS analytics (Firebase, Airbridge, Bitmovin, MoEngage), catching critical defects.',
@@ -75,6 +88,8 @@ export const experience = [
       },
       {
         theme: 'Releases and team',
+        icon: 'team',
+        tools: [],
         points: [
           'Tested releases on six platforms: Android, iOS, web, Android TV, Android Auto and Huawei watches.',
           'Co-mentored a QA intern and started team bug bashes.',
@@ -87,9 +102,16 @@ export const experience = [
     company: 'TransTRACK',
     period: 'Aug 2024 – Jun 2025',
     start: '2024-08',
+    end: '2025-06',
     place: 'Bandung, hybrid',
     domain: 'Fleet management and vehicle tracking',
     logo: 'transtrack',
+    highlights: [
+      { value: '400+', label: 'test cases designed and run, web and mobile' },
+      { value: '30+', label: 'API endpoints validated with Postman and Newman' },
+      { value: '30+', label: 'sprint review and UAT sessions led' },
+    ],
+    tools: ['Cypress', 'Postman', 'Newman'],
     points: [
       'Designed and executed 400+ test cases (functional, regression, exploratory) for web and mobile apps.',
       'Automated web tests with Cypress in CI/CD and validated 30+ API endpoints with Postman and Newman.',
@@ -101,9 +123,11 @@ export const experience = [
     company: 'Google Developer Groups on Campus, Telkom University',
     period: 'Dec 2023 – Sep 2024',
     start: '2023-12',
+    end: '2024-09',
     place: null,
     domain: null,
     logo: null,
+    tools: ['Kotlin', 'Android Studio', 'Jetpack Compose'],
     points: ['Collaborated on mobile app projects in Kotlin, Android Studio and Jetpack Compose.'],
   },
 ];

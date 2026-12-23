@@ -1,5 +1,17 @@
 import { Fragment } from 'react';
-import { Linkedin, MapPin, Github, Gamepad2, Download } from 'lucide-react';
+import {
+  Linkedin,
+  MapPin,
+  Github,
+  Gamepad2,
+  Download,
+  GitBranch,
+  Bot,
+  Gauge,
+  Users,
+  Briefcase,
+  ArrowUpRight,
+} from 'lucide-react';
 import TestRunSim from './TestRunSim';
 import { PlatformRow, SplitDiagram, RampDiagram } from './Extras';
 import {
@@ -239,76 +251,250 @@ function Bar({ label, hours, max, tone }) {
   );
 }
 
-export function Experience() {
+const THEME_ICONS = { automation: GitBranch, ai: Bot, performance: Gauge, team: Users };
+
+// Months since Jan 2000, for placing bars on the career track.
+const monthIndex = (ym) => {
+  const [y, m] = ym.split('-').map(Number);
+  return y * 12 + (m - 1);
+};
+const nowYm = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+};
+const jobId = (job) => `job-${job.company.split(/[ ,]/)[0].toLowerCase()}`;
+
+function CareerTrack() {
+  const end = nowYm();
+  const start = experience.reduce((min, j) => (j.start < min ? j.start : min), end);
+  const from = monthIndex(`${start.slice(0, 4)}-01`);
+  const to = monthIndex(end) + 1;
+  const span = to - from;
+  const years = [];
+  for (let y = Number(start.slice(0, 4)); y <= Number(end.slice(0, 4)); y += 1) years.push(y);
+  const rows = [...experience].reverse();
+
   return (
-    <Section id="experience" title="Experience" tone="sheet">
-      <ol className="relative space-y-14 border-l border-rule pl-6 sm:pl-10">
-        {experience.map((job) => {
-          const logo = job.logo && LOGOS[job.logo];
-          return (
-            <li key={job.company} className="reveal relative">
-              <span
-                aria-hidden="true"
-                className={`absolute -left-[1.85rem] top-2 h-3 w-3 rounded-full border-2 border-sheet sm:-left-[2.85rem] ${
-                  job.period.includes('Present') ? 'bg-pass' : 'bg-graphite'
-                }`}
-              />
-              <div className="grid gap-4 md:grid-cols-[12rem_1fr] md:gap-10">
-                <div>
-                  <p className="font-semibold">
-                    <time dateTime={job.start}>{job.period.split(' – ')[0]}</time> –{' '}
-                    {job.period.split(' – ')[1]}
-                  </p>
-                  {job.place && <p className="mt-1 text-[0.9375rem] text-graphite">{job.place}</p>}
-                  {logo && (
-                    <img
-                      src={logo.src}
-                      width={logo.w}
-                      height={logo.h}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="mt-4 h-10 w-auto rounded-md border border-rule bg-white p-1"
+    <div className="reveal sheet overflow-hidden bg-paper p-5 sm:p-7">
+      <p className="font-semibold">Career track</p>
+      <p className="text-[0.9375rem] text-graphite">
+        From mobile developer to QA engineer. Select a role to jump to it.
+      </p>
+      <div className="mt-6">
+        <div className="relative ml-0 h-5 sm:ml-44" aria-hidden="true">
+          {years.map((y) => (
+            <span
+              key={y}
+              className="absolute top-0 -translate-x-1/2 font-mono text-xs text-graphite first:translate-x-0"
+              style={{ left: `${((monthIndex(`${y}-01`) - from) / span) * 100}%` }}
+            >
+              {y}
+            </span>
+          ))}
+        </div>
+        <ol className="mt-2 space-y-3">
+          {rows.map((job, i) => {
+            const s0 = monthIndex(job.start) - from;
+            const e0 = monthIndex(job.end || end) + 1 - from;
+            const current = !job.end;
+            return (
+              <li key={job.company}>
+                <a
+                  href={`#${jobId(job)}`}
+                  className="group grid items-center gap-1 rounded-lg sm:grid-cols-[10.5rem_1fr] sm:gap-3"
+                >
+                  <span className="text-[0.9375rem] font-medium leading-tight group-hover:underline">
+                    {job.company.split(',')[0]}
+                    <span className="block text-sm font-normal text-graphite">{job.period}</span>
+                  </span>
+                  <span className="relative block h-7 rounded-md bg-rule/40">
+                    {years.slice(1).map((y) => (
+                      <span
+                        key={y}
+                        aria-hidden="true"
+                        className="absolute inset-y-0 w-px bg-rule"
+                        style={{ left: `${((monthIndex(`${y}-01`) - from) / span) * 100}%` }}
+                      />
+                    ))}
+                    <span
+                      className={`track-bar absolute inset-y-1 rounded ${
+                        current ? 'bg-pass' : 'bg-ink/70 group-hover:bg-ink'
+                      }`}
+                      style={{
+                        left: `${(s0 / span) * 100}%`,
+                        width: `${((e0 - s0) / span) * 100}%`,
+                        transitionDelay: `${150 + i * 120}ms`,
+                      }}
                     />
-                  )}
-                </div>
-                <div className="max-w-[42rem]">
-                  <h3 className="text-2xl font-semibold leading-tight tracking-tight">
-                    {job.role}
-                  </h3>
-                  <p className="mt-1 text-lg">
-                    {job.company}
-                    {job.domain && (
-                      <span className="text-graphite">, {job.domain.toLowerCase()}</span>
+                    {current && (
+                      <span className="absolute inset-y-0 right-2 flex items-center text-xs font-semibold text-white">
+                        Now
+                      </span>
                     )}
-                  </p>
-                  {job.groups ? (
-                    <div className="mt-6 space-y-7">
-                      {job.groups.map((g) => (
-                        <div key={g.theme}>
-                          <h4 className="font-display text-lg font-semibold">
-                            <span className="marked">{g.theme}</span>
-                          </h4>
-                          <Points items={g.points} />
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <Points items={job.points} />
-                  )}
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+function JobHeader({ job, stacked = false }) {
+  const logo = job.logo && LOGOS[job.logo];
+  const current = !job.end;
+  return (
+    <div className="flex flex-wrap items-start gap-4">
+      <span
+        className={`flex h-14 shrink-0 items-center justify-center rounded-xl border border-rule bg-white p-2 ${
+          logo && logo.w / logo.h > 2 ? 'w-36 px-3' : 'w-14'
+        }`}
+      >
+        {logo ? (
+          <img
+            src={logo.src}
+            width={logo.w}
+            height={logo.h}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="max-h-full w-auto max-w-full object-contain"
+          />
+        ) : (
+          <Briefcase size={22} aria-hidden="true" className="text-graphite" />
+        )}
+      </span>
+      <div className="min-w-[12rem] flex-1">
+        <h3 className="text-2xl font-semibold leading-tight tracking-tight">{job.role}</h3>
+        <p className="mt-1 text-lg">
+          {job.company}
+          {job.domain && <span className="text-graphite">, {job.domain.toLowerCase()}</span>}
+        </p>
+      </div>
+      <div className={stacked ? 'basis-full' : 'basis-full sm:basis-auto sm:text-right'}>
+        <p className="font-semibold">
+          <time dateTime={job.start}>{job.period.split(' – ')[0]}</time> –{' '}
+          {job.period.split(' – ')[1]}
+        </p>
+        {job.place && <p className="text-[0.9375rem] text-graphite">{job.place}</p>}
+        {current && (
+          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-pass/10 px-2.5 py-0.5 text-sm font-semibold text-pass">
+            <span className="h-2 w-2 rounded-full bg-pass" aria-hidden="true" />
+            Current role
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Highlights({ items }) {
+  return (
+    <dl className="mt-7 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-3">
+      {items.map((h) => (
+        <div key={h.label} className="flex flex-col-reverse justify-end bg-white p-5">
+          <dt className="mt-1 text-[0.9375rem] leading-snug text-graphite">{h.label}</dt>
+          <dd className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{h.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Tools({ items }) {
+  if (!items?.length) return null;
+  return (
+    <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tools">
+      {items.map((t) => (
+        <li key={t} className="chip bg-white text-sm">
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Experience() {
+  const [main, ...rest] = experience;
+  return (
+    <Section
+      id="experience"
+      title="Experience"
+      intro="Three roles, one direction: from building apps to making sure they work."
+      tone="sheet"
+    >
+      <CareerTrack />
+
+      <article id={jobId(main)} className="reveal sheet mt-8 scroll-mt-24 bg-paper p-5 sm:p-8">
+        <JobHeader job={main} />
+        {main.highlights && <Highlights items={main.highlights} />}
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {main.groups.map((g) => {
+            const Icon = THEME_ICONS[g.icon] || GitBranch;
+            return (
+              <section
+                key={g.theme}
+                className="spotlight sheet-hover rounded-xl border border-rule bg-white p-5 transition-[transform,box-shadow,border-color] sm:p-6"
+              >
+                <h4 className="flex items-center gap-3 font-display text-lg font-semibold">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-marker text-ink">
+                    <Icon size={18} aria-hidden="true" />
+                  </span>
+                  {g.theme}
+                </h4>
+                <Points items={g.points} />
+                {g.icon === 'ai' && (
+                  <a
+                    href="#workflow"
+                    className="mt-5 flex items-center justify-between gap-3 rounded-lg bg-console px-4 py-3 text-[#E6ECF2] transition-colors hover:bg-ink"
+                  >
+                    <span>
+                      <span className="block font-display text-lg font-semibold">
+                        AI drafts. I decide.
+                      </span>
+                      <span className="text-sm text-[#B9C7D4]">See the 7-step workflow</span>
+                    </span>
+                    <ArrowUpRight size={20} aria-hidden="true" className="shrink-0" />
+                  </a>
+                )}
+                {g.icon === 'team' ? (
+                  <div className="mt-4">
+                    <PlatformRow />
+                  </div>
+                ) : (
+                  <Tools items={g.tools} />
+                )}
+              </section>
+            );
+          })}
+        </div>
+      </article>
+
+      <div className="mt-8 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-start">
+        {rest.map((job) => (
+          <article
+            key={job.company}
+            id={jobId(job)}
+            className="reveal sheet flex scroll-mt-24 flex-col bg-paper p-5 sm:p-8"
+          >
+            <JobHeader job={job} stacked />
+            {job.highlights && <Highlights items={job.highlights} />}
+            <Points items={job.points} />
+            <div className="mt-auto">
+              <Tools items={job.tools} />
+            </div>
+          </article>
+        ))}
+      </div>
     </Section>
   );
 }
 
 function Points({ items }) {
   return (
-    <ul className="mt-3 space-y-3">
+    <ul className="mt-4 space-y-3">
       {items.map((pt) => (
         <li key={pt} className="relative pl-5">
           <span

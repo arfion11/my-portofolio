@@ -298,3 +298,19 @@
 .dark-card {
   --spot: rgba(111, 212, 155, 0.12);
 }
+
+/* ---------- Experience: career track bars grow from the left on reveal ---------- */
+.reveal .track-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in .track-bar {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal .track-bar {
+    transform: none;
+    transition: none;
+  }
+}
