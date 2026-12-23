@@ -239,18 +239,29 @@ export const caseStudies = [
   },
 ];
 
-// Where each tool was used. Every mark is backed by a role, project or certificate
-// on this page; tools with no such source go in skillsOther instead of guessing.
-// Where each tool was used. Every tag is backed by a role, project or certificate
-// on this page and links to it; tools with no such source go in skillsOther.
-export const skillPlaces = {
-  noice: { label: 'NOICE', href: '#job-noice' },
-  transtrack: { label: 'TransTRACK', href: '#job-transtrack' },
-  gdg: { label: 'GDG on Campus', href: '#job-google' },
-  demo: { label: 'Demo repo', href: '#projects' },
-  loveopoly: { label: 'Loveopoly', href: '#projects' },
-  cert: { label: 'MongoDB certificate', href: '#education' },
-};
+// Filters for the Skills board. Each tool's `at` lists where it was used; every
+// entry is backed by a role, project or certificate on this page. Tools with no
+// such source go in skillsOther instead of guessing a place.
+export const skillFilters = [
+  { id: 'noice', label: 'NOICE', match: ['noice'], phrase: 'at NOICE' },
+  { id: 'transtrack', label: 'TransTRACK', match: ['transtrack'], phrase: 'at TransTRACK' },
+  { id: 'gdg', label: 'GDG on Campus', match: ['gdg'], phrase: 'at GDG on Campus' },
+  {
+    id: 'own',
+    label: 'Own projects',
+    match: ['demo', 'loveopoly'],
+    phrase: 'in my own projects',
+    detail: 'the Playwright demo repo and Loveopoly',
+  },
+  {
+    id: 'cert',
+    label: 'Certificates',
+    match: ['cert'],
+    phrase: 'for my certificates',
+    detail: 'MongoDB developer paths',
+  },
+  { id: 'all', label: 'All tools', match: null },
+];
 
 export const skills = [
   {

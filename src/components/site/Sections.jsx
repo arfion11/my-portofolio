@@ -21,9 +21,6 @@ import {
   about,
   experience,
   caseStudies,
-  skills,
-  skillPlaces,
-  skillsOther,
   education,
   certifications,
   contact,
@@ -712,63 +709,6 @@ export function Projects() {
             </span>
           </a>
         )}
-      </div>
-    </Section>
-  );
-}
-
-export function Skills() {
-  return (
-    <Section
-      id="skills"
-      title="Skills"
-      intro="Where I used each tool. Every tag links to the role, project or certificate on this page."
-    >
-      <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
-        {skills.map((g) => (
-          <section key={g.group} className="reveal" aria-labelledby={`sk-${g.group}`}>
-            <h3 id={`sk-${g.group}`} className="font-display text-xl font-semibold">
-              {g.group}
-            </h3>
-            <ul className="mt-3 divide-y divide-rule border-y border-rule">
-              {g.items.map((it) => (
-                <li
-                  key={it.name}
-                  className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 py-2.5"
-                >
-                  <span className="font-medium">
-                    {it.name}
-                    {it.note && <span className="font-normal text-graphite"> ({it.note})</span>}
-                  </span>
-                  <span className="flex flex-wrap gap-1.5">
-                    {it.at.map((id) => (
-                      <a
-                        key={id}
-                        href={skillPlaces[id].href}
-                        className="inline-flex min-h-[28px] items-center gap-1.5 rounded-full border border-rule bg-sheet px-2.5 text-sm text-graphite transition-colors hover:border-ink hover:text-ink"
-                      >
-                        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-pass" />
-                        {skillPlaces[id].label}
-                      </a>
-                    ))}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-        <section className="reveal" aria-labelledby="sk-other">
-          <h3 id="sk-other" className="font-display text-xl font-semibold">
-            Also worked with
-          </h3>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {skillsOther.map((s) => (
-              <li key={s} className="chip">
-                {s}
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
     </Section>
   );
