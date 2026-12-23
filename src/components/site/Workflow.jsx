@@ -265,6 +265,16 @@ export default function Workflow() {
             )}
           </div>
         </div>
+        <p className="reveal mt-8 text-[0.9375rem] text-[#C3CFDA]">
+          A public version of this setup, with made-up data:{' '}
+          <a
+            href="#qa-kit"
+            className="font-semibold text-white underline decoration-marker decoration-2 underline-offset-4 hover:text-marker"
+          >
+            QA workflow kit
+          </a>
+          .
+        </p>
       </div>
     </section>
   );

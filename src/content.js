@@ -338,6 +338,22 @@ export const demoRepo = {
   stack: ['Playwright', 'TypeScript', 'GitHub Actions'],
 };
 
+// Public repo, added at Arfion's request (Dec 2026). Facts from its README; all data
+// in it is made up, no company code or data.
+export const qaKit = {
+  title: 'QA workflow kit',
+  tagline: 'A QA assistant in Discord for the morning question: what do I do first?',
+  body: 'It collects failed tests and ideas, says each morning what needs a person, and lets me act on it from my phone. A general version of the workflow I use at work, rewritten with made-up data.',
+  points: [
+    'People decide, automation proposes: scheduled runs can only propose, and the code refuses their decisions.',
+    'A retest refuses to run when CI is using the same test accounts, or when the state of CI is unknown.',
+    'Lists and decisions go through slash commands, so looking something up costs no AI tokens.',
+  ],
+  stack: ['Python', 'TypeScript', 'Bun', 'Claude Code', 'Discord', 'GitHub Actions'],
+  demo: 'python3 demo/run.py',
+  codeUrl: 'https://github.com/arfion11/qa-workflow-kit',
+};
+
 // Personal project, added at Arfion's request (Dec 2026). Facts from the game's
 // public README and live site.
 export const loveopoly = {

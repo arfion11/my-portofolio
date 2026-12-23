@@ -12,6 +12,7 @@ import {
   certifications,
   demoRepo,
   loveopoly,
+  qaKit,
 } from '../src/content.js';
 
 // The brief lists this address for contact. It is in the CV only, not on the site.
@@ -77,6 +78,7 @@ const html = `<!doctype html>
   <h2>Projects</h2>
   <div class="item"><b>${esc(loveopoly.title)}</b>, ${esc(loveopoly.tagline)}. ${link(loveopoly.playUrl)} | ${link(loveopoly.codeUrl)}<br>
     <span class="muted">Tested with AI-vs-AI rule simulations, Playwright flows, monkey tests, axe-core and Firebase rules in the emulator, all in GitHub Actions.</span></div>
+  <div class="item"><b>${esc(qaKit.title)}</b>, ${esc(qaKit.tagline)} Made-up data, no company code. ${link(qaKit.codeUrl)}</div>
   ${demoRepo?.url ? `<div class="item"><b>Public Playwright suite with CI</b>, my own example against public demo sites, not employer code. ${link(demoRepo.url)}</div>` : ''}
 
   <h2>Skills</h2>

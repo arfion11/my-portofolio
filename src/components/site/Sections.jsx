@@ -26,12 +26,15 @@ import {
   contact,
   demoRepo,
   loveopoly,
+  qaKit,
 } from '../../content';
 import portrait560 from '../../assets/img/arfion-560.webp';
 import portrait320 from '../../assets/img/arfion-320.webp';
 import noiceOpen from '../../assets/img/noice-open-home.webp';
 import loveBoard from '../../assets/img/loveopoly-board.webp';
 import loveBoard640 from '../../assets/img/loveopoly-board-640.webp';
+import qaKitPlan from '../../assets/img/qa-kit-plan.webp';
+import qaKitPlan600 from '../../assets/img/qa-kit-plan-600.webp';
 import logoNoice from '../../assets/img/logo-noice.webp';
 import logoTranstrack from '../../assets/img/logo-transtrack.webp';
 import logoTelkom from '../../assets/img/logo-telkom.webp';
@@ -642,7 +645,7 @@ export function Projects() {
       id="projects"
       title="Other projects"
       tone="sheet"
-      intro="Things I built on my own time. Both are public: play the game, or read the code."
+      intro="Things I built on my own time. All of them are public: play the game, or read the code."
     >
       <div className="grid gap-6">
         <article
@@ -712,6 +715,70 @@ export function Projects() {
               Screenshot: a new game against the AI on loveopoly.web.app, 16 December 2026.
             </p>
           </div>
+        </article>
+
+        <article
+          id="qa-kit"
+          aria-labelledby="proj-kit"
+          className="reveal spotlight sheet sheet-hover grid scroll-mt-24 overflow-hidden bg-paper lg:grid-cols-[1fr_1.1fr]"
+        >
+          <div className="flex flex-col p-6 sm:p-8">
+            <h3
+              id="proj-kit"
+              className="flex items-center gap-3 text-2xl font-semibold tracking-tight sm:text-[1.75rem]"
+            >
+              <Bot size={26} aria-hidden="true" className="shrink-0" />
+              {qaKit.title}
+            </h3>
+            <p className="mt-1 text-graphite">{qaKit.tagline}</p>
+            <p className="mt-5">{qaKit.body}</p>
+            <ul className="mt-4 space-y-2 border-l-4 border-pass pl-4 text-graphite">
+              {qaKit.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tools">
+              {qaKit.stack.map((t) => (
+                <li key={t} className="chip text-sm">
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-[0.9375rem] text-graphite">
+              Try it in a minute with Python 3.10 or newer, no account needed:
+            </p>
+            <code className="mt-2 block rounded-lg bg-console px-4 py-3 font-mono text-sm text-[#8FE0B0]">
+              $ {qaKit.demo}
+            </code>
+            <div className="mt-auto flex flex-wrap gap-3 pt-7">
+              <a
+                href={qaKit.codeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                <Github size={18} aria-hidden="true" />
+                View code
+                <span className="sr-only">for the QA workflow kit (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+          <figure className="flex flex-col justify-center bg-console p-5 sm:p-8">
+            <img
+              src={qaKitPlan}
+              srcSet={`${qaKitPlan600} 600w, ${qaKitPlan} 900w`}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              width="900"
+              height="765"
+              loading="lazy"
+              decoding="async"
+              alt="The morning card in Discord for a demo shop: one new failure, one bug without a ticket, one known failure, a proposed test case, a question for dev and PM, and four numbered next steps that each say who acts and what to type"
+              className="w-full rounded-lg"
+            />
+            <figcaption className="mt-3 text-[0.9375rem] text-[#B9C7D4]">
+              The morning card from the demo. All data is made up.
+            </figcaption>
+          </figure>
         </article>
 
         {demoRepo.url && (
