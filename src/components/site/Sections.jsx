@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import {
   Linkedin,
   MapPin,
@@ -367,35 +367,67 @@ function Tools({ items }) {
   );
 }
 
-function ThemeCard({ group: g }) {
-  // Phones start collapsed so the section stays short; tablets and up start open.
-  const [open, setOpen] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches
+const WIDE = '(min-width: 768px)';
+
+// True on tablets and up; follows window resizes and rotation.
+function useWide() {
+  const [wide, setWide] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(WIDE).matches
   );
+  useEffect(() => {
+    const mq = window.matchMedia(WIDE);
+    const onChange = () => setWide(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return wide;
+}
+
+function ThemeCard({ group: g }) {
+  // Tablets and up: the 2x2 grid has room, so every card stays open.
+  // Phones: cards start collapsed to keep the section short.
+  const wide = useWide();
+  const [open, setOpen] = useState(false);
+  const shown = wide || open;
   const Icon = THEME_ICONS[g.icon] || GitBranch;
   const bodyId = `theme-${g.icon}`;
+  const icon = (
+    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-marker text-ink">
+      <Icon size={18} aria-hidden="true" />
+    </span>
+  );
   return (
     <section className="spotlight sheet-hover rounded-xl border border-rule bg-white p-5 transition-[transform,box-shadow,border-color] sm:p-6">
       <h4 className="font-display text-lg font-semibold">
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls={bodyId}
-          className="flex w-full items-center gap-3 text-left"
-        >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-marker text-ink">
-            <Icon size={18} aria-hidden="true" />
+        {wide ? (
+          <span className="flex items-center gap-3">
+            {icon}
+            {g.theme}
           </span>
-          <span className="flex-1">{g.theme}</span>
-          <ChevronDown
-            size={20}
-            aria-hidden="true"
-            className={`shrink-0 text-graphite transition-transform ${open ? 'rotate-180' : ''}`}
-          />
-        </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls={bodyId}
+            className="flex w-full items-center gap-3 text-left"
+          >
+            {icon}
+            <span className="flex-1">
+              <span className="block">{g.theme}</span>
+              <span className="block font-sans text-sm font-medium text-graphite">
+                {open ? 'Hide details' : 'Show details'}
+              </span>
+            </span>
+            <ChevronDown
+              size={20}
+              aria-hidden="true"
+              className={`shrink-0 text-graphite transition-transform ${open ? 'rotate-180' : ''}`}
+            />
+          </button>
+        )}
       </h4>
-      <div id={bodyId} hidden={!open}>
+      <div id={bodyId} hidden={!shown}>
         <Points items={g.points} />
         {g.icon === 'ai' && (
           <a
