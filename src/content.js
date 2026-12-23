@@ -126,7 +126,7 @@ export const experience = [
     end: '2024-09',
     place: null,
     domain: null,
-    logo: null,
+    logo: 'gdg',
     tools: ['Kotlin', 'Android Studio', 'Jetpack Compose'],
     points: ['Collaborated on mobile app projects in Kotlin, Android Studio and Jetpack Compose.'],
   },

@@ -37,12 +37,14 @@ import logoNoice from '../../assets/img/logo-noice.webp';
 import logoTranstrack from '../../assets/img/logo-transtrack.webp';
 import logoTelkom from '../../assets/img/logo-telkom.webp';
 import logoBinus from '../../assets/img/logo-binus.svg';
+import logoGdg from '../../assets/img/logo-gdg.webp';
 
 const LOGOS = {
   noice: { src: logoNoice, w: 96, h: 96 },
   transtrack: { src: logoTranstrack, w: 308, h: 56 },
   telkom: { src: logoTelkom, w: 79, h: 96 },
   binus: { src: logoBinus, w: 123, h: 73 },
+  gdg: { src: logoGdg, w: 96, h: 96 },
 };
 
 function Section({ id, title, intro, children, tone = 'paper' }) {
