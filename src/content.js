@@ -239,41 +239,79 @@ export const caseStudies = [
   },
 ];
 
+// Where each tool was used. Every mark is backed by a role, project or certificate
+// on this page; tools with no such source go in skillsOther instead of guessing.
+// Where each tool was used. Every tag is backed by a role, project or certificate
+// on this page and links to it; tools with no such source go in skillsOther.
+export const skillPlaces = {
+  noice: { label: 'NOICE', href: '#job-noice' },
+  transtrack: { label: 'TransTRACK', href: '#job-transtrack' },
+  gdg: { label: 'GDG on Campus', href: '#job-google' },
+  demo: { label: 'Demo repo', href: '#projects' },
+  loveopoly: { label: 'Loveopoly', href: '#projects' },
+  cert: { label: 'MongoDB certificate', href: '#education' },
+};
+
 export const skills = [
   {
     group: 'Automation',
     items: [
-      'Playwright',
-      'Mobilewright',
-      'Appium',
-      'WebdriverIO',
-      'Cypress',
-      'Selenium',
-      'Cucumber/Gherkin (BDD)',
+      { name: 'Playwright', at: ['noice', 'demo', 'loveopoly'] },
+      { name: 'Mobilewright', at: ['noice'], note: 'with a teammate' },
+      { name: 'Appium', at: ['noice'] },
+      { name: 'WebdriverIO', at: ['noice'] },
+      { name: 'Cucumber/Gherkin (BDD)', at: ['noice'] },
+      { name: 'Cypress', at: ['transtrack'] },
     ],
   },
   {
     group: 'API and performance',
-    items: ['REST API testing', 'Postman', 'Newman', 'Swagger', 'Locust', 'Grafana'],
+    items: [
+      { name: 'REST API testing', at: ['transtrack'] },
+      { name: 'Postman', at: ['transtrack'] },
+      { name: 'Newman', at: ['transtrack'] },
+      { name: 'Locust', at: ['noice'] },
+      { name: 'Grafana', at: ['noice'] },
+    ],
   },
   {
     group: 'Programming',
     items: [
-      'TypeScript',
-      'JavaScript',
-      'Node.js',
-      'Python',
-      'Java',
-      'Kotlin',
-      'SQL (MySQL, PostgreSQL)',
-      'MongoDB',
+      { name: 'TypeScript', at: ['demo'] },
+      { name: 'JavaScript', at: ['loveopoly'] },
+      { name: 'Kotlin', at: ['gdg'] },
+      { name: 'Java', at: ['cert'] },
+      { name: 'Python', at: ['cert'] },
+      { name: 'Node.js', at: ['cert'] },
+      { name: 'MongoDB', at: ['cert'] },
     ],
   },
   {
     group: 'CI/CD and tools',
-    items: ['Jenkins', 'Git', 'GitHub', 'Bitbucket', 'Jira', 'Confluence', 'Figma', 'Firebase'],
+    items: [
+      { name: 'Jenkins', at: ['noice'] },
+      { name: 'Git and GitHub Actions', at: ['demo'] },
+      { name: 'Jira', at: ['noice'] },
+      { name: 'Figma', at: ['noice'] },
+      { name: 'Firebase', at: ['noice', 'loveopoly'] },
+    ],
   },
-  { group: 'AI in QA', items: ['Claude Code', 'Custom skills', 'Model Context Protocol (MCP)'] },
+  {
+    group: 'AI in QA',
+    items: [
+      { name: 'Claude Code', at: ['noice'] },
+      { name: 'Custom skills', at: ['noice'] },
+      { name: 'Model Context Protocol (MCP)', at: ['noice'] },
+    ],
+  },
+];
+
+export const skillsOther = [
+  'Selenium',
+  'Swagger',
+  'SQL (MySQL, PostgreSQL)',
+  'Bitbucket',
+  'Confluence',
 ];
 
 export const education = [

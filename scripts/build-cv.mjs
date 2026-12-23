@@ -8,6 +8,7 @@ import {
   hero,
   experience,
   skills,
+  skillsOther,
   education,
   certifications,
   demoRepo,
@@ -81,8 +82,9 @@ const html = `<!doctype html>
 
   <h2>Skills</h2>
   <div class="skills">${skills
-    .map((s) => `<p><b>${esc(s.group)}:</b> ${esc(s.items.join(', '))}</p>`)
+    .map((s) => `<p><b>${esc(s.group)}:</b> ${esc(s.items.map((i) => i.name).join(', '))}</p>`)
     .join('')}
+    <p><b>Also:</b> ${esc(skillsOther.join(', '))}</p>
     <p><b>Languages:</b> ${esc(profile.languages.join(', '))}</p></div>
 
   <div class="two">
