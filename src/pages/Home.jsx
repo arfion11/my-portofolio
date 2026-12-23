@@ -5,7 +5,6 @@ import Workflow from '../components/site/Workflow';
 import {
   Hero,
   About,
-  Impact,
   Experience,
   CaseStudies,
   Projects,
@@ -25,7 +24,6 @@ export default function Home() {
         <Hero />
         <Workflow />
         <About />
-        <Impact />
         <Experience />
         <CaseStudies />
         <Projects />

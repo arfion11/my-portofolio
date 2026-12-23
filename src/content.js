@@ -23,23 +23,6 @@ export const about = [
 
 export const platforms = ['Android', 'iOS', 'Web', 'Android TV', 'Android Auto', 'Huawei watches'];
 
-export const impact = {
-  regression: { before: 12, after: 8, percent: 33 },
-  others: [
-    { value: '6', label: 'platforms tested', detail: platforms.join(', ') },
-    {
-      value: '400+',
-      label: 'test cases designed at TransTRACK',
-      detail: 'Functional, regression and exploratory, for web and mobile apps',
-    },
-    {
-      value: '30+',
-      label: 'sprint review and UAT sessions led',
-      detail: 'Reporting results to developers, product and stakeholders',
-    },
-  ],
-};
-
 export const experience = [
   {
     role: 'Quality Assurance Engineer',
@@ -324,7 +307,6 @@ export const contact = {
 export const nav = [
   { id: 'workflow', label: 'Workflow' },
   { id: 'about', label: 'About' },
-  { id: 'impact', label: 'Impact' },
   { id: 'experience', label: 'Experience' },
   { id: 'case-studies', label: 'Case studies' },
   { id: 'projects', label: 'Projects' },

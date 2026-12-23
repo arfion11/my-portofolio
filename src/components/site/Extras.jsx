@@ -1,6 +1,6 @@
 import { Smartphone, Tablet, Globe, Tv, Car, Watch } from 'lucide-react';
 
-/* ---------- Platform row for the Impact section ---------- */
+/* ---------- Platform row (Experience) ---------- */
 const PLATFORM_ICONS = [
   { label: 'Android', Icon: Smartphone },
   { label: 'iOS', Icon: Smartphone },

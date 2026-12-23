@@ -314,3 +314,13 @@
     transition: none;
   }
 }
+
+/* ---------- Case studies: details fade in when opened ---------- */
+.cs-details:not([hidden]) {
+  animation: wfSwap 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-details:not([hidden]) {
+    animation: none;
+  }
+}

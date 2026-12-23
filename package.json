@@ -10,7 +10,8 @@
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "format": "prettier --write .",
     "prepare": "husky",
-    "cv": "node scripts/build-cv.mjs"
+    "cv": "node scripts/build-cv.mjs",
+    "og": "node scripts/build-og.mjs"
   },
   "lint-staged": {
     "*.{js,jsx}": [

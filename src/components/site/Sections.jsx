@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import {
   Linkedin,
   MapPin,
@@ -11,6 +11,7 @@ import {
   Users,
   Briefcase,
   ArrowUpRight,
+  ChevronDown,
 } from 'lucide-react';
 import TestRunSim from './TestRunSim';
 import { PlatformRow, SplitDiagram, RampDiagram } from './Extras';
@@ -18,7 +19,6 @@ import {
   profile,
   hero,
   about,
-  impact,
   experience,
   caseStudies,
   skills,
@@ -183,56 +183,6 @@ export function About() {
             </div>
           </dl>
         </div>
-      </div>
-    </Section>
-  );
-}
-
-export function Impact() {
-  const { before, after, percent } = impact.regression;
-  return (
-    <Section
-      id="impact"
-      title="Impact"
-      intro="Numbers I can share publicly. Internal NOICE metrics stay internal."
-    >
-      <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <div className="reveal spotlight sheet sheet-hover flex flex-col p-6 sm:p-8">
-          <h3 className="text-xl font-semibold">Manual regression time per release</h3>
-          <p className="mt-1 text-graphite">
-            At NOICE, after building the Playwright web suite and helping build the Android suite.
-          </p>
-          <div className="mt-8 space-y-5">
-            <Bar label="Before" hours={before} max={before} tone="bg-graphite/70" />
-            <Bar label="Now" hours={after} max={before} tone="bg-pass" />
-          </div>
-          <p className="mt-8 font-display text-5xl font-bold tracking-tight sm:text-6xl lg:mt-auto lg:pt-10 lg:text-7xl">
-            {percent}% <span className="text-2xl font-semibold sm:text-3xl">less</span>
-          </p>
-          <p className="mt-1 text-graphite">
-            {before} hours to {after} hours of manual regression per release
-          </p>
-        </div>
-        <ul className="grid gap-5">
-          {impact.others.map((s) => (
-            <li
-              key={s.label}
-              className="reveal spotlight sheet sheet-hover flex items-start gap-5 p-6"
-            >
-              <span className="min-w-[5.75rem] font-display text-4xl font-bold tracking-tight">
-                {s.value}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold">{s.label}</span>
-                {s.value === '6' ? (
-                  <PlatformRow />
-                ) : (
-                  <span className="mt-1 block text-[0.9375rem] text-graphite">{s.detail}</span>
-                )}
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
     </Section>
   );
@@ -418,6 +368,60 @@ function Tools({ items }) {
   );
 }
 
+function ThemeCard({ group: g }) {
+  // Phones start collapsed so the section stays short; tablets and up start open.
+  const [open, setOpen] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches
+  );
+  const Icon = THEME_ICONS[g.icon] || GitBranch;
+  const bodyId = `theme-${g.icon}`;
+  return (
+    <section className="spotlight sheet-hover rounded-xl border border-rule bg-white p-5 transition-[transform,box-shadow,border-color] sm:p-6">
+      <h4 className="font-display text-lg font-semibold">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls={bodyId}
+          className="flex w-full items-center gap-3 text-left"
+        >
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-marker text-ink">
+            <Icon size={18} aria-hidden="true" />
+          </span>
+          <span className="flex-1">{g.theme}</span>
+          <ChevronDown
+            size={20}
+            aria-hidden="true"
+            className={`shrink-0 text-graphite transition-transform ${open ? 'rotate-180' : ''}`}
+          />
+        </button>
+      </h4>
+      <div id={bodyId} hidden={!open}>
+        <Points items={g.points} />
+        {g.icon === 'ai' && (
+          <a
+            href="#workflow"
+            className="mt-5 flex items-center justify-between gap-3 rounded-lg bg-console px-4 py-3 text-[#E6ECF2] transition-colors hover:bg-ink"
+          >
+            <span>
+              <span className="block font-display text-lg font-semibold">AI drafts. I decide.</span>
+              <span className="text-sm text-[#B9C7D4]">See the 7-step workflow</span>
+            </span>
+            <ArrowUpRight size={20} aria-hidden="true" className="shrink-0" />
+          </a>
+        )}
+        {g.icon === 'team' ? (
+          <div className="mt-4">
+            <PlatformRow />
+          </div>
+        ) : (
+          <Tools items={g.tools} />
+        )}
+      </div>
+    </section>
+  );
+}
+
 export function Experience() {
   const [main, ...rest] = experience;
   return (
@@ -432,45 +436,20 @@ export function Experience() {
       <article id={jobId(main)} className="reveal sheet mt-8 scroll-mt-24 bg-paper p-5 sm:p-8">
         <JobHeader job={main} />
         {main.highlights && <Highlights items={main.highlights} />}
+        <div className="mt-4 rounded-xl border border-rule bg-white p-5">
+          <p className="font-semibold">Manual regression time per release</p>
+          <p className="text-[0.9375rem] text-graphite">
+            After building the Playwright web suite and helping build the Android suite.
+          </p>
+          <div className="mt-4 space-y-3">
+            <Bar label="Before" hours={12} max={12} tone="bg-graphite" />
+            <Bar label="After" hours={8} max={12} tone="bg-pass" />
+          </div>
+        </div>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {main.groups.map((g) => {
-            const Icon = THEME_ICONS[g.icon] || GitBranch;
-            return (
-              <section
-                key={g.theme}
-                className="spotlight sheet-hover rounded-xl border border-rule bg-white p-5 transition-[transform,box-shadow,border-color] sm:p-6"
-              >
-                <h4 className="flex items-center gap-3 font-display text-lg font-semibold">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-marker text-ink">
-                    <Icon size={18} aria-hidden="true" />
-                  </span>
-                  {g.theme}
-                </h4>
-                <Points items={g.points} />
-                {g.icon === 'ai' && (
-                  <a
-                    href="#workflow"
-                    className="mt-5 flex items-center justify-between gap-3 rounded-lg bg-console px-4 py-3 text-[#E6ECF2] transition-colors hover:bg-ink"
-                  >
-                    <span>
-                      <span className="block font-display text-lg font-semibold">
-                        AI drafts. I decide.
-                      </span>
-                      <span className="text-sm text-[#B9C7D4]">See the 7-step workflow</span>
-                    </span>
-                    <ArrowUpRight size={20} aria-hidden="true" className="shrink-0" />
-                  </a>
-                )}
-                {g.icon === 'team' ? (
-                  <div className="mt-4">
-                    <PlatformRow />
-                  </div>
-                ) : (
-                  <Tools items={g.tools} />
-                )}
-              </section>
-            );
-          })}
+          {main.groups.map((g) => (
+            <ThemeCard key={g.theme} group={g} />
+          ))}
         </div>
       </article>
 
@@ -510,6 +489,106 @@ function Points({ items }) {
   );
 }
 
+function CaseStudy({ cs }) {
+  const [open, setOpen] = useState(false);
+  const detailsId = `cs-${cs.id}-details`;
+  return (
+    <article
+      aria-labelledby={`cs-${cs.id}`}
+      className="reveal spotlight sheet grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_1.35fr] lg:gap-12"
+    >
+      <div>
+        <h3
+          id={`cs-${cs.id}`}
+          className="text-2xl font-semibold leading-tight tracking-tight sm:text-[1.75rem]"
+        >
+          {cs.title}
+        </h3>
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tools">
+          {cs.stack.map((s) => (
+            <li key={s} className="chip">
+              {s}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <dl className="space-y-5">
+          <div>
+            <dt className="font-semibold">Problem</dt>
+            <dd className="mt-1 text-graphite">{cs.problem}</dd>
+          </div>
+          <div className="border-l-4 border-pass pl-4">
+            <dt className="font-semibold">Result</dt>
+            <dd className="mt-1 text-lg font-medium">{cs.result}</dd>
+          </div>
+        </dl>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls={detailsId}
+          className="btn-ghost mt-6"
+        >
+          {open ? 'Hide the details' : 'How I did it'}
+          <ChevronDown
+            size={18}
+            aria-hidden="true"
+            className={`transition-transform ${open ? 'rotate-180' : ''}`}
+          />
+        </button>
+        <div id={detailsId} hidden={!open} className="cs-details mt-6">
+          <p className="font-semibold">What I did</p>
+          {cs.flow && (
+            <ol className="mb-4 mt-2 grid gap-2 sm:grid-cols-4" aria-label="Workflow">
+              {cs.flow.map((step, i) => (
+                <li
+                  key={step}
+                  className="rounded-lg border border-rule bg-paper p-3 text-[0.9375rem] leading-snug"
+                >
+                  <span className="block font-mono text-xs text-graphite">Step {i + 1}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          )}
+          <ul className="mt-2 space-y-2 text-graphite">
+            {cs.did.map((d) => (
+              <li key={d} className="relative pl-5">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-[0.7em] h-1.5 w-1.5 rounded-full bg-ink/40"
+                />
+                {d}
+              </li>
+            ))}
+          </ul>
+          {cs.visual === 'split' && <SplitDiagram />}
+          {cs.visual === 'ramp' && <RampDiagram />}
+          {cs.image === 'noice-open' && (
+            <figure className="mt-8">
+              <img
+                src={noiceOpen}
+                width="1100"
+                height="262"
+                loading="lazy"
+                decoding="async"
+                alt="NOICE Open web player home page, logged out, showing the sidebar, a search bar and a carousel of featured shows"
+                className="w-full rounded-xl border border-rule"
+              />
+              <figcaption className="mt-2 text-[0.9375rem] leading-snug text-graphite">
+                NOICE Open (open.noice.id), the public web player covered by the Playwright suite.
+                Screenshot of the public, logged-out page taken 16 December 2026. The test code is
+                private.
+              </figcaption>
+            </figure>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function CaseStudies() {
   return (
     <Section
@@ -519,90 +598,7 @@ export function CaseStudies() {
     >
       <div className="space-y-6">
         {caseStudies.map((cs) => (
-          <article
-            key={cs.id}
-            aria-labelledby={`cs-${cs.id}`}
-            className="reveal spotlight sheet sheet-hover grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_1.35fr] lg:gap-12"
-          >
-            <div className="lg:sticky lg:top-24 lg:self-start">
-              <h3
-                id={`cs-${cs.id}`}
-                className="text-2xl font-semibold leading-tight tracking-tight sm:text-[1.75rem]"
-              >
-                {cs.title}
-              </h3>
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tools">
-                {cs.stack.map((s) => (
-                  <li key={s} className="chip">
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <dl className="space-y-6">
-                <div>
-                  <dt className="font-semibold">Problem</dt>
-                  <dd className="mt-1 text-graphite">{cs.problem}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold">What I did</dt>
-                  <dd className="mt-1">
-                    {cs.flow && (
-                      <ol className="mb-4 grid gap-2 sm:grid-cols-4" aria-label="Workflow">
-                        {cs.flow.map((step, i) => (
-                          <li
-                            key={step}
-                            className="rounded-lg border border-rule bg-paper p-3 text-[0.9375rem] leading-snug"
-                          >
-                            <span className="block font-mono text-xs text-graphite">
-                              Step {i + 1}
-                            </span>
-                            {step}
-                          </li>
-                        ))}
-                      </ol>
-                    )}
-                    <ul className="space-y-2 text-graphite">
-                      {cs.did.map((d) => (
-                        <li key={d} className="relative pl-5">
-                          <span
-                            aria-hidden="true"
-                            className="absolute left-0 top-[0.7em] h-1.5 w-1.5 rounded-full bg-ink/40"
-                          />
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-                <div className="border-l-4 border-pass pl-4">
-                  <dt className="font-semibold">Result</dt>
-                  <dd className="mt-1 text-lg font-medium">{cs.result}</dd>
-                </div>
-              </dl>
-              {cs.visual === 'split' && <SplitDiagram />}
-              {cs.visual === 'ramp' && <RampDiagram />}
-              {cs.image === 'noice-open' && (
-                <figure className="mt-8">
-                  <img
-                    src={noiceOpen}
-                    width="1100"
-                    height="262"
-                    loading="lazy"
-                    decoding="async"
-                    alt="NOICE Open web player home page, logged out, showing the sidebar, a search bar and a carousel of featured shows"
-                    className="w-full rounded-xl border border-rule"
-                  />
-                  <figcaption className="mt-2 text-[0.9375rem] leading-snug text-graphite">
-                    NOICE Open (open.noice.id), the public web player covered by the Playwright
-                    suite. Screenshot of the public, logged-out page taken 16 December 2026. The
-                    test code is private.
-                  </figcaption>
-                </figure>
-              )}
-            </div>
-          </article>
+          <CaseStudy key={cs.id} cs={cs} />
         ))}
       </div>
     </Section>
