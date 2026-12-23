@@ -9,7 +9,7 @@ export default function Skills() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 [background:radial-gradient(60%_50%_at_15%_0%,rgba(246,220,76,0.08),transparent_70%),radial-gradient(50%_60%_at_100%_100%,rgba(111,212,155,0.07),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#DCE4EC_1px,transparent_1px),linear-gradient(90deg,#DCE4EC_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"
       />
       <div className="page relative">
         <div className="reveal max-w-2xl">
